@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{7f775e8d-6424-4423-8031-216b936b71c5}</ProjectGuid>
+    <RootNamespace>Cinema</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="ActionMovie.h" />
+    <ClInclude Include="AddMovieCommand.h" />
+    <ClInclude Include="BuyTicketCommand.h" />
+    <ClInclude Include="CinemaSystem.h" />
+    <ClInclude Include="CloseHaulCommand.h" />
+    <ClInclude Include="Command.h" />
+    <ClInclude Include="CommandFactory.h" />
+    <ClInclude Include="Constants.h" />
+    <ClInclude Include="DocumentaryMovie.h" />
+    <ClInclude Include="DramaMovie.h" />
+    <ClInclude Include="ExitCommand.h" />
+    <ClInclude Include="Hall.h" />
+    <ClInclude Include="HandleCommand.h" />
+    <ClInclude Include="IdCounter.h" />
+    <ClInclude Include="IdCounterManager.h" />
+    <ClInclude Include="ListHistoryCommand.h" />
+    <ClInclude Include="ListMoviesCommand.h" />
+    <ClInclude Include="ListTicketsCommand.h" />
+    <ClInclude Include="ListUserHistoryCommand.h" />
+    <ClInclude Include="ListUsersCommand.h" />
+    <ClInclude Include="ListUserTicketsCommand.h" />
+    <ClInclude Include="LoginCommand.h" />
+    <ClInclude Include="LogoutCommand.h" />
+    <ClInclude Include="Movie.h" />
+    <ClInclude Include="MovieFactory.h" />
+    <ClInclude Include="OpenHaulCommand.h" />
+    <ClInclude Include="PointerVector.h" />
+    <ClInclude Include="PointerVector.hpp" />
+    <ClInclude Include="RatedMovie.h" />
+    <ClInclude Include="RateMovieCommand.h" />
+    <ClInclude Include="RegisterCommand.h" />
+    <ClInclude Include="RemoveMovieCommand.h" />
+    <ClInclude Include="RemoveUserCommand.h" />
+    <ClInclude Include="Ticket.h" />
+    <ClInclude Include="UpdateMovieHaulCommand.h" />
+    <ClInclude Include="UpdateMovieTitleCommand.h" />
+    <ClInclude Include="User.h" />
+    <ClInclude Include="UserInputUtil.h" />
+    <ClInclude Include="Utils.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ActionMovie.cpp" />
+    <ClCompile Include="AddMovieCommand.cpp" />
+    <ClCompile Include="BuyTicketCommand.cpp" />
+    <ClCompile Include="CinemaSystem.cpp" />
+    <ClCompile Include="CloseHaulCommand.cpp" />
+    <ClCompile Include="CommandFactory.cpp" />
+    <ClCompile Include="DocumentaryMovie.cpp" />
+    <ClCompile Include="DramaMovie.cpp" />
+    <ClCompile Include="ExitCommand.cpp" />
+    <ClCompile Include="Hall.cpp" />
+    <ClCompile Include="HandleCommand.cpp" />
+    <ClCompile Include="IdCounter.cpp" />
+    <ClCompile Include="IdCounterManager.cpp" />
+    <ClCompile Include="ListHistoryCommand.cpp" />
+    <ClCompile Include="ListMoviesCommand.cpp" />
+    <ClCompile Include="ListTicketsCommand.cpp" />
+    <ClCompile Include="ListUserHistoryCommand.cpp" />
+    <ClCompile Include="ListUsersCommand.cpp" />
+    <ClCompile Include="ListUserTicketsCommand.cpp" />
+    <ClCompile Include="LoginCommand.cpp" />
+    <ClCompile Include="LogoutCommand.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Movie.cpp" />
+    <ClCompile Include="MovieFactory.cpp" />
+    <ClCompile Include="OpenHaulCommand.cpp" />
+    <ClCompile Include="RatedMovie.cpp" />
+    <ClCompile Include="RateMovieCommand.cpp" />
+    <ClCompile Include="RegisterCommand.cpp" />
+    <ClCompile Include="RemoveMovieCommand.cpp" />
+    <ClCompile Include="RemoveUserCommand.cpp" />
+    <ClCompile Include="UserInputUtil.cpp" />
+    <ClCompile Include="Utils.cpp" />
+    <ClCompile Include="Ticket.cpp" />
+    <ClCompile Include="UpdateMovieHaulCommand.cpp" />
+    <ClCompile Include="UpdateMovieTitleCommand.cpp" />
+    <ClCompile Include="User.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
