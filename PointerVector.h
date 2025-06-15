@@ -22,8 +22,6 @@ public:
     PointerVector(const PointerVector&) = delete;
     PointerVector& operator=(const PointerVector&) = delete;
 
-
-    //void push_back(const T& value);      // copy clone() if ownsElements
     void push_back(const T* ptr); 
     void push_back(T* value);// adding pointer
     void removeAt(int index);

@@ -1,5 +1,4 @@
 #include "IdCounterManager.h"
-#include "Utils.h"
 #include <cstring>
 
 IdCounterManager::IdCounterManager() {}
@@ -10,7 +9,6 @@ IdCounterManager::IdCounterManager(const IdCounterManager& other) {
     counters.clear();
     for (int i = 0; i < other.counters.getSize(); ++i)
         counters.push_back(other.counters.getPointer(i)->clone());
-   // counters = other.counters;
 }
 
 IdCounterManager& IdCounterManager::operator=(const IdCounterManager& other) {

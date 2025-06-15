@@ -16,8 +16,8 @@ class Hall {
 public:
     Hall();
     Hall(int id, int rows, int cols);
-    Hall(const Hall& other);              // copy constructor
-    Hall& operator=(const Hall& other);   // assignment operator
+    Hall(const Hall& other);
+    Hall& operator=(const Hall& other);   
     ~Hall();
 
    

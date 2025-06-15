@@ -22,18 +22,6 @@ class CinemaSystem {
 
     IdCounterManager idManager;
 
-    // 010101010
-    // ifstream & ofstream
-    //void loadUsers(const char* filename);
-   // void saveUsers(const char* filename) const;
-
-   // void loadMovies(const char* filename);
-   // void saveMovies(const char* filename) const;
-
-   // void loadHalls(const char* filename);
-   // void saveHalls(const char* filename) const;
-
-
     void copyFrom(const CinemaSystem& other);
     void free();
 
@@ -48,7 +36,7 @@ public:
 
     User* getCurrentUser();
     const User* getCurrentUser() const;
-    void setCurrentUser(User* user); //promqna
+    void setCurrentUser(User* user); 
     void logout();
 
     
@@ -68,7 +56,7 @@ public:
     User* getUserAt(int index);
     const User* getUserAt(int index) const;
 
-    void addUser(User*);//User*
+    void addUser(User*);
     void addMovie(Movie*);
     void addHall(Hall*);
     void addTicket(Ticket*);
@@ -76,8 +64,6 @@ public:
     void removeMovieById(int id);
     void removeUserByName(const char* name);
     void removeHaul(int id);
-
-   // void saveAll() const;
 
     int generateMovieId() const;
     int generateHallId() const;

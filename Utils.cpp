@@ -52,7 +52,6 @@ namespace Utils {
 
 	char* getCurrentDateStr() {
 		time_t now = time(nullptr);
-		// using safe function instead
 		tm local;
 		localtime_s(&local, &now);
 

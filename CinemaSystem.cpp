@@ -25,7 +25,6 @@ void CinemaSystem::copyFrom(const CinemaSystem& other) {
     for (int i = 0; i < other.movies.getSize(); ++i)
         movies.push_back(other.movies.getPointer(i)->clone());
     for (int i = 0; i < other.users.getSize(); ++i)
-        // users.push_back(new User(other.users[i]));
         users.push_back(other.users.getPointer(i)->clone());
     for (int i = 0; i < other.halls.getSize(); ++i)
         halls.push_back(new Hall(other.halls[i]));
@@ -88,7 +87,7 @@ void CinemaSystem::addHall(Hall* hall) {
 void CinemaSystem::addTicket(Ticket* ticket) {
     if (!ticket) throw std::invalid_argument("Null ticket cannot be added.");
     tickets.push_back(ticket);
-}/////new
+}
 
 // ----------- get -------------
 
@@ -112,7 +111,6 @@ User* CinemaSystem::getUserByName(const char* name) {
         if (strcmp(users[i].getUsername(), name) == 0)
             return &users[i];
     }
-   // return nullptr;
     throw std::out_of_range("User with given name not found.");
 }
 
@@ -206,21 +204,6 @@ int CinemaSystem::generateHallId() const {
 IdCounterManager& CinemaSystem::getIdManager() {
     return idManager;
 }
-/*int CinemaSystem::generateMovieId() const {
-    int maxId = 0;
-    for (int i = 0; i < movies.getSize(); ++i)
-        if (movies[i].getId() > maxId)
-            maxId = movies[i].getId();
-    return maxId + 1;
-}
-
-int CinemaSystem::generateHallId() const {
-    int maxId = 0;
-    for (int i = 0; i < halls.getSize(); ++i)
-        if (halls[i].getId() > maxId)
-            maxId = halls[i].getId();
-    return maxId + 1;
-}*/
 
 const PointerVector<Movie>& CinemaSystem::getAllMovies() const {
     return movies;
@@ -235,13 +218,8 @@ int CinemaSystem::getUserCount() const {
 }
 
 void CinemaSystem::setCurrentUser(User* user) {
-   // for (int i = 0; i < users.getSize(); ++i)
-       // if (strcmp(users[i].getUsername(), user.getUsername()) == 0) {
             hasUserLoggedIn = true;
-         //   currentUser = &users[i];
             currentUser = user;
-           // return;
-      //  }
 }
 
 User* CinemaSystem::getCurrentUser() {
@@ -289,6 +267,11 @@ void CinemaSystem::saveToFile(std::ofstream& out) const {
 void CinemaSystem::loadFromFile(std::ifstream& in) {
     if (!in)
         throw std::ios_base::failure("Input stream is not open.");
+
+    movies.clear();
+    users.clear();
+    halls.clear();
+    tickets.clear();
 
     int movieCount;
     in.read((char*)&movieCount, sizeof(movieCount));
@@ -353,19 +336,11 @@ void CinemaSystem::run() {
         std::stringstream commandStream;
         commandStream << line << '\n'; 
 
-        if (commandName == "add-movie") {
-            for (int i = 0; i < 4; ++i) {
-                std::string extra;
-                if (std::getline(std::cin, extra))
-                    commandStream << extra << '\n';
-            }
-        }
-
         try {
             handleCommand(commandStream, *this);
         }
         catch (const std::exception& e) {
-            std::cerr << "Грешка: " << e.what() << "\n";
+            std::cerr << "Error: " << e.what() << "\n";
         }
     }
 }

@@ -38,37 +38,15 @@ void PointerVector<T>::resize() {
     data = newData;
 }
 
-/*template<class T>
-void PointerVector<T>::push_back(const T& value) {
-    if (size >= capacity)
-        resize();
-    if (ownsElements) {
-        //const T* ptr = &value;
-        data[size++] =value.clone();
-    }
-    else {
-        data[size++] = const_cast<T*>(&value);
-    }
-}*/
-
 template<class T>
 void PointerVector<T>::push_back(const T* value) {
     if (size >= capacity)
         resize();
 
     if (ownsElements) {
-       // if constexpr (requires{ value->clone(); }) {
            data[size++] = value->clone(); 
-           // data[size++] = new T(*value);
-           // data[size++] = const_cast<T*>(value->clone());
-     //  }
-       // else {
-       //  data[size++] = new T(*value);  
-       //}
     }
     else {
-        //data[size++] = const_cast<T*>(value);   
-        //data[size++] = value;
         data[size++] = const_cast<T*>(value);
     }
 }

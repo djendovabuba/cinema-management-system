@@ -29,7 +29,6 @@ User::User(const User& other)
         tickets.push_back(other.tickets[i].clone());
 
     for (int i = 0; i < other.watched.getSize(); ++i)
-        // addWatched(other.watched[i]);
         watched.push_back(&other.watched[i]);
 
     for (int i = 0; i < other.ratedMovies.getSize(); ++i)
@@ -54,7 +53,6 @@ User& User::operator=(const User& other) {
             tickets.push_back(other.tickets[i].clone());
 
         for (int i = 0; i < other.watched.getSize(); ++i)
-            //addWatched(other.watched[i]);
             watched.push_back(&other.watched[i]);
 
         for (int i = 0; i < other.ratedMovies.getSize(); ++i)
@@ -116,7 +114,6 @@ void User::addWatched(Movie* movie) {
 void User::listWatched() const {
     for (int i = 0; i < watched.getSize(); ++i)
         watched[i].printInfo();
-       // std::cout << "Watched: " << watched[i].getTitle() << "\n";
 }
 
 bool User::hasWatched(int movieId) const {
@@ -154,11 +151,10 @@ int User::getTicketCount() const {
 }
 
 const Ticket& User::getTicketAt(int index) const {
-   // return tickets[index];
     if (index<0 || index >= tickets.getSize()) {
         throw std::out_of_range("Invalid index of ticket");
     }
-    return tickets[index]; // tickets å PointerVector<Ticket>
+    return tickets[index]; 
 }
 
 void User::serialize(std::ofstream& out) const {
@@ -184,9 +180,6 @@ void User::serialize(std::ofstream& out) const {
     for (int i = 0; i < ratedSize; ++i) {
         ratedMovies[i].serialize(out);
     }
-        //out.write((const char*)&ratedMovieIds[i].getId(), sizeof(int));
-
-   // out.write((const char*)ratings, sizeof(ratings)); // ratings[100]
 }
 
 void User::deserialize(std::ifstream& in, const CinemaSystem& system) {
@@ -213,9 +206,6 @@ void User::deserialize(std::ifstream& in, const CinemaSystem& system) {
     in.read((char*)&watchedSize, sizeof(watchedSize));
     watched.clear();
     for (int i = 0; i < watchedSize; ++i) {
-       // int temp;
-        //in.read((char*)&temp, sizeof(temp));
-        //watched.push_back(new int(temp));
         int movieId;
         in.read((char*)&movieId, sizeof(movieId));
        const  Movie* movie = system.getMovieById(movieId);

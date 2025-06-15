@@ -1,6 +1,6 @@
 #include "AddMovieCommand.h"
 #include "Utils.h"
-#include "UserInputUtil.h"
+//#include "UserInputUtil.h"
 #include "ActionMovie.h"
 #include "DramaMovie.h"
 #include "DocumentaryMovie.h"
@@ -70,14 +70,12 @@ void AddMovieCommand::execute(std::stringstream& args, CinemaSystem& system) {
         throw std::invalid_argument("Hall with given ID does not exist.");
     }
 
-    std::cout << "Enter date:\n";
+    std::cout << "Enter date: [YYYY-MM-DD]\n";
     std::getline(std::cin, date);
     if (!Utils::isValidDate(date.c_str())) {
         throw std::invalid_argument("Invalid date format or value.");
     }
 
-    //std::cout << "Enter start time:\n";
-   // std::getline(std::cin, start);
     std::cout << "Enter start time (HH:MM):\n";
     std::getline(std::cin, start);
     int startHour, startMin;
@@ -90,14 +88,9 @@ void AddMovieCommand::execute(std::stringstream& args, CinemaSystem& system) {
 
     if (startHour < 0 || startHour > 23 || startMin < 0 || startMin > 59)
         throw std::invalid_argument("Time values out of range.");
-   /* if (sscanf(start.c_str(), "%d:%d", &startHour, &startMin) != 2 ||
-        startHour < 0 || startHour > 23 || startMin < 0 || startMin > 59) {
-        throw std::invalid_argument("Invalid start time format.");
-    }*/
     int startTime = startHour * 60 + startMin;
 
-    //std::cout << "Enter end time:\n";
-   // std::getline(std::cin, end);
+
     std::cout << "Enter end time (HH:MM):\n";
     std::getline(std::cin, end);
     int endHour, endMin;
@@ -120,7 +113,7 @@ void AddMovieCommand::execute(std::stringstream& args, CinemaSystem& system) {
     Movie* movie = nullptr;
 
     if (genre == "Action") {
-        std::cout << "Enter intensity (0–20):\n";
+        std::cout << "Enter intensity (0-20):\n";
         std::getline(std::cin, line);
         int intensity;
         try {

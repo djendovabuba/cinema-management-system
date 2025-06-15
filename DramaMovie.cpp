@@ -51,5 +51,4 @@ void DramaMovie::deserialize(std::ifstream& in) {
     if (!in)
         throw std::ios_base::failure("Input stream not open.");
     deserializeCommon(in);
-  //  in.read((char*)&hasComedyElements, sizeof(hasComedyElements));
 }

@@ -54,6 +54,4 @@ void RateMovieCommand::execute(std::stringstream& args, CinemaSystem& system) {
     }
     user->rateMovie(movie, rating);
     std::cout << (alreadyRated ? "Rating updated.\n" : "Rating saved.\n");
-
-    //std::cout << "Rating saved.\n";
 }

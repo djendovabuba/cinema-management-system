@@ -1,5 +1,4 @@
 #include "Hall.h"
-#include "Utils.h"
 #include <cstring>
 #include <fstream>
 

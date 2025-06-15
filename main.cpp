@@ -1,18 +1,10 @@
 #include "CinemaSystem.h"
 
 int main() {
-    CinemaSystem system;
-  //  system.run();
-  //  return 0;
     CinemaSystem cinema;
     std::ifstream in("cinema.bin", std::ios::binary);
     if (in.is_open()) {
         cinema.loadFromFile(in);
-       /* for (int i = 0; i < system.getUserCount(); ++i) {
-            const User* u = system.getUserAt(i);
-            std::cout << "User " << i << ": username = " << u->getUsername()
-                << ", password = " << u->getPassword() << "\n";
-        }*/
         in.close();
     }
 
@@ -43,6 +35,7 @@ int main() {
             out.close();
         }
     }*/
+
     for (int i = 0; i < cinema.getUserCount(); ++i) {
         const User* u = cinema.getUserAt(i);
         std::cout << "[DEBUG] " << u->getUsername()

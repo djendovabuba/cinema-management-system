@@ -1,5 +1,6 @@
 #include "RatedMovie.h"
 #include "MovieFactory.h"
+#include "PointerVector.h"
 
 RatedMovie::RatedMovie() : movie(nullptr), rating(0) {}
 

@@ -9,7 +9,7 @@
 
 namespace UserInputUtil {
 
-	int getInt(std::stringstream& ss, int min, int max) {
+	/*int getInt(std::stringstream& ss, int min, int max) {
 		std::string token;
 		if (!(ss >> token)) throw std::invalid_argument("Missing int argument.");
 
@@ -20,9 +20,9 @@ namespace UserInputUtil {
 		catch (...) {}
 
 		throw std::invalid_argument("Invalid int argument.");
-	}
+	}*/
 
-	float getFloat(std::stringstream& ss, float min, float max) {
+	/*float getFloat(std::stringstream& ss, float min, float max) {
 		std::string token;
 		if (!(ss >> token)) throw std::invalid_argument("Missing float argument.");
 
@@ -33,9 +33,9 @@ namespace UserInputUtil {
 		catch (...) {}
 
 		throw std::invalid_argument("Invalid float argument.");
-	}
+	}*/
 
-	bool getBool(std::stringstream& ss) {
+	/*bool getBool(std::stringstream& ss) {
 		std::string token;
 		if (!(ss >> token)) throw std::invalid_argument("Missing boolean argument.");
 
@@ -45,18 +45,16 @@ namespace UserInputUtil {
 		if (token == "false" || token == "0") return false;
 
 		throw std::invalid_argument("Invalid boolean argument.");
-	}
+	}*/
 
 	const char* getWord(std::stringstream& ss, int maxLen) {
-		//static 
 		std::string buffer;
 		if (!(ss >> buffer) || buffer.length() >= (size_t)maxLen)
 			throw std::invalid_argument("Missing or too long word argument.");
-		//return buffer.c_str();
 		return Utils::copyStr(buffer.c_str());
 	}
 
-	int promptInt(const char* prompt, int min, int max) {
+	/*int promptInt(const char* prompt, int min, int max) {
 		int value;
 		while (true) {
 			std::cout << prompt;
@@ -73,9 +71,9 @@ namespace UserInputUtil {
 		}
 
 		throw std::invalid_argument("Invalid int input.");
-	}
+	}*/
 
-	float promptFloat(const char* prompt, float min, float max) {
+	/*float promptFloat(const char* prompt, float min, float max) {
 		float value;
 		while (true) {
 			std::cout << prompt;
@@ -92,9 +90,9 @@ namespace UserInputUtil {
 		}
 
 		throw std::invalid_argument("Invalid float input.");
-	}
+	}*/
 
-	bool promptBool(const char* prompt) {
+	/*bool promptBool(const char* prompt) {
 		std::string input;
 		while (true) {
 			std::cout << prompt << " (true/false): ";
@@ -110,9 +108,9 @@ namespace UserInputUtil {
 		}
 
 		throw std::invalid_argument("Invalid boolean input.");
-	}
+	}*/
 
-	const char* promptText(const char* prompt, int maxLen) {
+	/*const char* promptText(const char* prompt, int maxLen) {
 		static std::string buffer;
 
 		while (true) {
@@ -142,9 +140,9 @@ namespace UserInputUtil {
 		}
 
 		throw std::invalid_argument("Invalid text input."); // unreachable but required
-	}
+	}*/
 
-	const char* promptTime(const char* prompt) {
+	/*const char* promptTime(const char* prompt) {
 		static std::string buffer;
 		while (true) {
 			std::cout << prompt;
@@ -207,10 +205,10 @@ namespace UserInputUtil {
 		}
 
 		throw std::invalid_argument("Invalid date input."); // unreachable but required
-	}
+	}*/
 
-	void skipLine() {
+	/*void skipLine() {
 		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-	}
+	}*/
 
 }

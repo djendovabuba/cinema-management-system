@@ -15,17 +15,10 @@ class User {
     char* password;
     double balance;
     bool admin;
-
-   // Ticket tickets[100];
     PointerVector<Ticket> tickets;
-   // int ticketCount;
 
     PointerVector<Movie> watched;
     PointerVector<RatedMovie> ratedMovies;
-
-   // PointerVector<Movie> ratedMovieIds;
-   // int* ratings = nullptr;
-   // int ratingsSize = 0;
 
 public:
     void serialize(std::ofstream& out) const;
