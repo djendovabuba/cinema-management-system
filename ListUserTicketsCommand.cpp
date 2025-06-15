@@ -1,5 +1,6 @@
 #include "ListUserTicketsCommand.h"
 #include "User.h"
+#include "Utils.h"
 #include "CinemaSystem.h"
 #include <sstream>
 #include <stdexcept>
@@ -23,5 +24,21 @@ void ListUserTicketsCommand::execute(std::stringstream& args, CinemaSystem& syst
         throw std::runtime_error("User not found.");
     }
 
-    user->listTickets();
+   // user->listTickets();
+    int ticketCount = user->getTicketCount();
+    for (int i = 0; i < ticketCount; ++i) {
+        const Ticket& ticket = user->getTicketAt(i);
+        Movie* movie = system.getMovieById(ticket.getMovieId());
+
+        ticket.print();
+
+        if (Utils::isDateBefore(movie->getDate(), Utils::getCurrentDateStr())) {
+            std::cout << "Status: Past event\n";
+        }
+        else {
+            std::cout << "Status: Upcoming\n";
+        }
+
+        std::cout << std::endl;
+    }
 }

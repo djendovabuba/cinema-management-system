@@ -1,5 +1,6 @@
 #include "BuyTicketCommand.h"
 #include "User.h"
+#include "Utils.h"
 #include <iostream>
 #include <sstream>
 
@@ -25,6 +26,11 @@ void BuyTicketCommand::execute(std::stringstream& args, CinemaSystem& system) {
     Movie* movie = system.getMovieById(movieId);
     if (!movie) {
         throw std::invalid_argument("Movie not found.");
+    }
+
+    if (Utils::isDateBefore(movie->getDate(), Utils::getCurrentDateStr())) {
+        std::cout << "You cannot buy a ticket for a past event.\n";
+        return;
     }
 
     Hall* hall = system.getHallById(movie->getHallId());

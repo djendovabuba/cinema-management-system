@@ -4,6 +4,8 @@
 
 //#include "PointerVector.h"
 #include <functional>
+#include <iostream>
+#include <string>
 
 namespace Utils {
     // "HH:MM" -> 60 * HH + MM

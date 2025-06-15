@@ -2,6 +2,7 @@
 #include "CinemaSystem.h"
 #include "User.h"
 #include "Movie.h"
+#include "Utils.h"
 #include "Hall.h"
 #include <sstream>
 #include <stdexcept>
@@ -38,6 +39,11 @@ void UpdateMovieHaulCommand::execute(std::stringstream& args, CinemaSystem& syst
     Movie* movie = system.getMovieById(movieId);
     if (!movie) {
         throw std::invalid_argument("Movie not found.");
+    }
+
+    if (Utils::isDateBefore(movie->getDate(), Utils::getCurrentDateStr())) {
+        std::cout << "Cannot update haul. The movie has already been shown.\n";
+        return;
     }
 
     Hall* hall = system.getHallById(newHallId);
