@@ -1,7 +1,7 @@
 #include "ActionMovie.h"
 #include "Utils.h"
 #include <cstring>
-#include< fstream>
+#include <fstream>
 
 ActionMovie::ActionMovie()
     : Movie(), actionIntensity(0) {
