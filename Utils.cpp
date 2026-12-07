@@ -2,6 +2,8 @@
 #include <ctime>
 #include <cstring>
 #include <iostream>
+#include <cstdlib>
+#include <stdexcept>
 
 namespace Utils {
 	int timeStrToMinutes(const char* timeStr) {
@@ -46,18 +48,23 @@ namespace Utils {
 	char* copyStr(const char* source) {
 		size_t length = strlen(source) + 1;
 		char* result = new char[length];
-		strcpy_s(result, length, source);
+		std::memcpy(result, source, length);
 		return result;
 	}
 
 	char* getCurrentDateStr() {
 		time_t now = time(nullptr);
-		tm local;
-		localtime_s(&local, &now);
+		 std::tm* local = std::localtime(&now);
 
-		char* buffer = new char[11]; // YYYY-MM-DD + \0
-		strftime(buffer, 11, "%Y-%m-%d", &local);
-		return buffer;
+		if (!local) {
+			throw std::runtime_error(
+				"Unable to read local time."
+				);
+		}
+
+    	char* buffer = new char[11];
+		strftime(buffer, 11, "%Y-%m-%d", local);
+    	return buffer;
 	}
 
 	void writeString(std::ostream& out, const char* str) {
