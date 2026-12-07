@@ -9,20 +9,20 @@
 
 User::User()
     : username(nullptr), password(nullptr),
-    balance(0.0), admin(false), tickets(100, true),
-    watched(100, false), ratedMovies(100, false) {}
+    balance(0.0), admin(false), tickets(true, 100),
+    watched(false, 100), ratedMovies(true, 100) {}
 
 User::User(const char* name, const char* pass, double bal, bool isAdmin)
-    : balance(bal), admin(isAdmin),tickets(100, true),
-    watched(100, false), ratedMovies(100, false) {
+    : balance(bal), admin(isAdmin),tickets(true, 100),
+    watched(false, 100), ratedMovies(true, 100) {
     if (!name || !pass) throw std::invalid_argument("Username and password cannot be null.");
     username = Utils::copyStr(name);
     password = Utils::copyStr(pass);
 }
 
 User::User(const User& other)
-    : balance(other.balance), admin(other.admin), tickets(100,true),
-    watched(100, false), ratedMovies(100, false) {
+    : balance(other.balance), admin(other.admin), tickets(true, 100),
+    watched(false, 100), ratedMovies(true, 100) {
     username = Utils::copyStr(other.username);
     password = Utils::copyStr(other.password);
     for (int i = 0; i < other.tickets.getSize(); ++i)
