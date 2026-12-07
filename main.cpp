@@ -1,12 +1,9 @@
 #include "CinemaSystem.h"
+#include <cstring>
 
 int main() {
     CinemaSystem cinema;
-    std::ifstream in("cinema.bin", std::ios::binary);
-    if (in.is_open()) {
-        cinema.loadFromFile(in);
-        in.close();
-    }
+  
 
     bool hasAdmin = false;
     for (int i = 0; i < cinema.getUserCount(); ++i) {
