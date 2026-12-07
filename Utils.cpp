@@ -75,7 +75,7 @@ namespace Utils {
 		return str;
 	}
 
-	void Utils::intToStr(int value, char* buffer) {
+	void intToStr(int value, char* buffer) {
 		
 		int temp = value;
 		int len = 0;
@@ -101,7 +101,7 @@ namespace Utils {
 		}
 	}
 
-	bool Utils::isValidDate(const char* dateStr) {
+	bool isValidDate(const char* dateStr) {
 		if (!dateStr || std::strlen(dateStr) != 10 || dateStr[4] != '-' || dateStr[7] != '-')
 			return false;
 
@@ -125,22 +125,22 @@ namespace Utils {
 		return true;
 	}
 
-	bool Utils::isValidRating(double r){
+	bool isValidRating(double r){
 		return r >= 0.0 && r <= 10.0;
 	}
 
-	bool Utils::isValidDuration(int minutes) {
+	bool isValidDuration(int minutes) {
 		return minutes > 0 && minutes <= 500;
 	}
 
-	bool Utils::isPositiveInt(const char* str) {
+	bool isPositiveInt(const char* str) {
 		if (!str || str[0] == '\0') return false;
 		for (int i = 0; str[i]; ++i)
 			if (!isDigit(str[i])) return false;
 		return true;
 	}
 
-	bool Utils::isValidGenre(const char* genre) {
+	bool isValidGenre(const char* genre) {
 		return std::strcmp(genre, "Action") == 0 ||
 			std::strcmp(genre, "Drama") == 0 ||
 			std::strcmp(genre, "Documentary") == 0;
