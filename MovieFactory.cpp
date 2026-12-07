@@ -3,6 +3,7 @@
 #include "DramaMovie.h"
 #include "DocumentaryMovie.h"
 #include "Utils.h"
+#include <cstring>
 
 Movie* MovieFactory::createMovieFromSerialized(std::ifstream& in) {
     char* genre = Utils::readString(in);
